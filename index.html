@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>i-log(아이로그)</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="loginView" class="login-view">
+        <div class="brand-block">
+          <p class="eyebrow">어린이집 보육 일지 작성 도우미</p>
+          <h1>i-log<span>아이로그</span></h1>
+          <p class="lead">여러 원아의 관찰 메모를 빠르게 정리하고, 교사의 문체에 맞춘 보육 일지 초안을 생성합니다.</p>
+        </div>
+        <form id="loginForm" class="login-panel">
+          <label>
+            이메일
+            <input type="email" value="teacher@ilog.kr" required />
+          </label>
+          <label>
+            비밀번호
+            <input type="password" value="password" required />
+          </label>
+          <button type="submit">로그인</button>
+        </form>
+      </section>
+
+      <section id="workspaceView" class="workspace-view hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">i-log(아이로그)</p>
+            <h2>보육 일지 작성</h2>
+          </div>
+          <div class="teacher-chip">햇살반 김교사</div>
+        </header>
+
+        <div class="layout">
+          <aside class="student-panel">
+            <div class="panel-head">
+              <h3>원아 선택</h3>
+              <button id="selectAllBtn" type="button">전체 선택</button>
+            </div>
+            <input id="studentSearch" class="search-input" type="search" placeholder="이름 또는 반 검색" />
+            <div id="studentList" class="student-list"></div>
+          </aside>
+
+          <section class="write-panel">
+            <div class="step-block">
+              <div class="section-title">
+                <h3>관찰 내용</h3>
+                <span id="selectedCount">0명 선택</span>
+              </div>
+              <label>
+                공통 내용 일괄 적용
+                <textarea id="commonMemo" rows="4" placeholder="예: 오전 실외놀이에서 친구들과 모래놀이를 했고, 점심 식사 후 스스로 정리하려는 모습을 보임"></textarea>
+              </label>
+              <div id="individualMemos" class="memo-grid"></div>
+            </div>
+
+            <div class="step-block option-grid">
+              <label>
+                글 길이
+                <select id="lengthOption">
+                  <option>보통</option>
+                  <option>짧게</option>
+                  <option>자세히</option>
+                </select>
+              </label>
+              <label>
+                강조 발달 영역
+                <select id="areaOption">
+                  <option>자동 분석</option>
+                  <option>사회관계</option>
+                  <option>의사소통</option>
+                  <option>신체운동</option>
+                  <option>예술경험</option>
+                  <option>자연탐구</option>
+                </select>
+              </label>
+              <label>
+                문체
+                <select id="toneOption">
+                  <option>전문적이고 따뜻하게</option>
+                  <option>간결하게</option>
+                  <option>학부모 안내문처럼</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="action-row">
+              <button id="generateBtn" type="button">AI 일지 생성</button>
+              <button id="saveBtn" type="button" class="secondary">저장</button>
+              <span id="saveStatus">자동 저장 대기 중</span>
+            </div>
+
+            <div id="generatedLogs" class="generated-logs"></div>
+          </section>
+
+          <aside class="history-panel">
+            <div class="panel-head">
+              <h3>이전 일지</h3>
+            </div>
+            <input id="historySearch" class="search-input" type="search" placeholder="원아 이름 검색" />
+            <div id="historyList" class="history-list"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
